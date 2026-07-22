@@ -19,17 +19,19 @@
           <p class="card-subtitle mb-2 text-muted">{{ blog.date|date:'F d, Y' }} by {{ blog.author.username }}</p>
           <p class="card-text">{{ blog.description|striptags|truncatechars:200 }}</p>
           <a href="{% url 'blog:detail' blog.id %}" class="btn btn-primary">Read More</a>
-          <p>comments: {{ blog.comments.count }}</p>
+          <p>{{ blog.comments.count }} comment{{blog.comments.count|pluralize}}</p>
           <div class="like-section" data-blog-id="{{ blog.id }}">
-            <button class="like-btn" data-blog-id="{{ blog.id }}">
-              {% if blog.id in liked_blog_ids %}
-              ❤️
-              {% else %}
-              🤍
-              {% endif %}
-            </button>
-            <span class="like-count">{{ blog.likes.count }}</span>
-            <span>likes</span>
+            <div class="like-cmp">
+              <button class="like-btn {% if blog.id in liked_blog_ids %}liked{% endif %}" data-blog-id="{{ blog.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                  </path>
+                </svg>
+              </button>
+              <!-- <span>like{{ blog.likes.count|pluralize }}</span> -->
+              <span class="like-count">{{ blog.likes.count }}</span>
+            </div>
           </div>
         </div>
       </div>

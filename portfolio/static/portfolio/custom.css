@@ -89,3 +89,76 @@ body {
 .form-text {
   font-size: 0.875em;
 }
+
+.like-btn {
+  background: none  ;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.like-btn:hover {
+  background: #ddd;
+}
+
+.like-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #555;
+  fill: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.like-btn.liked svg {
+  stroke: #ff5a5f;
+  fill: #ff5a5f;
+}
+
+.like-btn.animating svg {
+  animation: like-pop 0.5s;
+}
+
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-btn .icon-filled {
+  display: none;
+}
+
+.like-btn.liked .icon-filled {
+  display: block;
+}
+
+.like-btn.liked .icon-outline {
+  display: none;
+}
+
+.like-section {
+  display: flex;
+  flex-direction: column;
+  align-items: left !important;
+}
+
+.like-cmp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min-content;
+}

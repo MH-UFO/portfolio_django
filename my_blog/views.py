@@ -20,10 +20,8 @@ class AllBlogsView(LoginRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         user = self.request.user
         
-        # Get all blogs
         blogs = context['blogs']
         
-        # Get IDs of blogs the user has liked
         if user.is_authenticated:
             liked_blog_ids = Like.objects.filter(
                 author=user,
