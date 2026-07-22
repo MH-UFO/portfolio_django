@@ -1,13 +1,95 @@
 {% extends "portfolio/base.html" %}
-
 {% load static %}
 
+{% block title %}{{ targeted_blog.title }} - {{ block.super }}{% endblock %}
+
 {% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <article>
+                <header class="mb-4 text-center">
+                    <h1 class="fw-bolder mb-1">{{ targeted_blog.title }}</h1>
+                    <div class="text-muted fst-italic mb-2">Posted on {{ targeted_blog.date|date:'F d, Y' }} by {{ targeted_blog.author.username }}</div>
+                </header>
+                <!-- Preview image figure-->
+                <!-- {% if targeted_blog.image %}
+                <figure class="mb-4"><img class="img-fluid rounded" src="{{ targeted_blog.image.url }}" alt="{{ targeted_blog.title }}"></figure>
+                {% endif %} -->
+                <!-- Post content-->
+                <section class="mb-5">
+                    {{ targeted_blog.description|safe }}
+                </section>
+                <div class="like-section" data-blog-id="{{ targeted_blog.id }}">
+                    <button class="like-btn" data-blog-id="{{ targeted_blog.id }}">
+                      {% if user_has_liked %}
+                      ❤️
+                      {% else %}
+                      🤍
+                      {% endif %}
+                    </button>
+                    <span class="like-count">{{ likes_count }}</span>
+                    <span>likes</span>
+                </div>
+            </article>
+            {% if targeted_blog.author == user %}
+            <div class="text-center mb-5">
+                <a href="{% url 'blog:edit_blog' targeted_blog.pk %}" class="btn btn-primary">Edit Post</a>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ targeted_blog.id }}">
+                    Delete Post
+                </button>
+            </div>
+            {% endif %}
 
-<h1 class="text-center mt-5" id="blogdetailtitle">{{ targeted_blog.title }}</h1>
+            <section class="mb-5">
+                <h2 class="h4 mb-4">Comments</h2>
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <form action="{% url 'blog:detail' blog_id=targeted_blog.pk %}" method="post" class="mb-4">
+                            {% csrf_token %}
+                            {{ comment_form.content }}
+                            <div class="d-grid mt-3">
+                                <button class="btn btn-primary" type="submit">Submit Comment</button>
+                            </div>
+                        </form>
 
-<h5 class="text-center text-muted mb-5">{{ targeted_blog.date|date:'F jS Y' }}</h5>
+                        {% for comment in comments %}
+                        <div class="d-flex mb-4">
+                            <!-- <div class="flex-shrink-0"><img class="rounded-circle" src="https://dummyimage.com/50x50/ced4da/6c757d.jpg" alt="..." /></div> -->
+                            <div class="ms-3">
+                                <div class="fw-bold">{{ comment.author.username }}</div>
+                                {{ comment.content }}
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p>No comments yet. Be the first to leave a comment!</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
 
-{{ targeted_blog.description|safe }}
+<div class="modal fade" id="deleteModal{{ targeted_blog.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ targeted_blog.id }}" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel{{ targeted_blog.id }}">Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete the blog "{{ targeted_blog.title }}"?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" action="{% url 'blog:delete_blog' targeted_blog.pk %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 
 {% endblock %}

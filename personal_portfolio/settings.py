@@ -26,6 +26,7 @@ SECRET_KEY = 'django-insecure-$!(le8lt$f#s45_wo3$o8rf)qu90#kpq-^9mxi5o93$(w)_aq-
 DEBUG = True
 
 ALLOWED_HOSTS = []
+AUTH_USER_MODEL = 'authentication.CustomUser'
 
 
 # Application definition
@@ -38,7 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'my_blog',
-    'portfolio'
+    'portfolio',
+    "authentication"
 ]
 
 MIDDLEWARE = [
@@ -119,3 +121,13 @@ USE_TZ = True
 STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Auth redirects
+LOGIN_URL = '/auth/login/'
+LOGIN_REDIRECT_URL = '/blog/'
+LOGOUT_REDIRECT_URL = '/'
+
+# SMS provider settings (fill in with your provider credentials)
+SMS_API_KEY = ''
+SMS_SENDER = ''

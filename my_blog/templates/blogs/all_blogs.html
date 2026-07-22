@@ -1,23 +1,40 @@
 {% extends "portfolio/base.html" %}
-
 {% load static %}
 
+{% block title %}Blog - {{ block.super }}{% endblock %}
+
 {% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="text-center">
+        <h1 class="display-4 fw-bold mb-4">Blog</h1>
+        <p class="lead mb-5">There are {{ blogs.count }} blog{{ blogs.count|pluralize }} written by our users.</p>
+      </div>
 
-<h1 id="blogtitle" class="font-weight-bold text-center">Blog</h1>
-
-<h3 class="text-center mb-5">Nick has written {{ blogs.count }} blog{{ blogs.count|pluralize }}</h3>
-
-{% for blog in blogs %}
-<div class="row justify-content-center my-3">
-  <div class="col-md-10">
-    <a href="{% url 'blog:detail' blog.id %}">
-      <h2>{{ blog.title }}</h2>
-    </a>
-    <h5 class="text-muted">{{ blog.date|date:'M d Y'|upper }}</h5>
-    <h4>{{ blog.description|striptags|truncatechars:100 }}</h4>
+      {% for blog in blogs %}
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title">{{ blog.title }}</h2>
+          <p class="card-subtitle mb-2 text-muted">{{ blog.date|date:'F d, Y' }} by {{ blog.author.username }}</p>
+          <p class="card-text">{{ blog.description|striptags|truncatechars:200 }}</p>
+          <a href="{% url 'blog:detail' blog.id %}" class="btn btn-primary">Read More</a>
+          <p>comments: {{ blog.comments.count }}</p>
+          <div class="like-section" data-blog-id="{{ blog.id }}">
+            <button class="like-btn" data-blog-id="{{ blog.id }}">
+              {% if blog.id in liked_blog_ids %}
+              ❤️
+              {% else %}
+              🤍
+              {% endif %}
+            </button>
+            <span class="like-count">{{ blog.likes.count }}</span>
+            <span>likes</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
   </div>
-</div>
-{% endfor %}
 
-{% endblock %}
+  {% endblock %}

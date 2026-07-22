@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.views.generic import ListView
 from .models import Project
 
-def home(request):
-    projects = Project.objects.all()
-    return render(request, 'portfolio/home.html', {"projects":projects})
+class Home(ListView):
+    model = Project
+    template_name = 'portfolio/home.html'
+    context_object_name = 'projects'
